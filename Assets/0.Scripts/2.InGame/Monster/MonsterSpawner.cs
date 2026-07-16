@@ -42,7 +42,9 @@ public class MonsterSpawner : SingletonBehaviour<MonsterSpawner>
         
     }
 
-    private void Spawn()
+    public int ActiveCount => _monsterPool.Count > 0 ? _monsterPool[0].ActiveCount : 0;
+
+    public void Spawn()
     {
         var m = _monsterPool[0].Get();
         m.transform.position = GetSpawnPosition();
